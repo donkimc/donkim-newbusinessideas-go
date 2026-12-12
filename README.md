@@ -32,14 +32,18 @@ Add a new dated folder under public/ideas/ and a card to the gallery for each ne
 
 This checkout runs on the owner's Mac via the user LaunchAgent com.donkim.idealab, starting at login and restarting on unexpected exit. The Mac must remain awake and connected; the agent is not a pre-login system daemon.
 
-Local service: http://127.0.0.1:4318/. Public hosting is intended through Tailscale Funnel; the initial attempt reported that Funnel must first be enabled by the tailnet owner. No public Funnel route is active at this point.
+Public showcase: https://donkimc.github.io/donkim-newbusinessideas-go/
+
+GitHub Pages publishes only public/ after tests pass on main, using .github/workflows/pages.yml. It does not depend on the Mac being online.
+
+Local service: http://127.0.0.1:4318/. Optional Mac-hosted public access through Tailscale Funnel remains blocked until the tailnet owner enables Funnel. No public Funnel route is active.
 
 After the owner enables Funnel, inspect existing configuration, then run:
 
     tailscale funnel --bg 4318
     tailscale funnel status
 
-Expose only this static server. Never expose the repository root, .openclaw, credentials or the OpenClaw Gateway. A GitHub Pages deployment is also possible by publishing only public/; all paths are relative.
+Expose only this static server. Never expose the repository root, .openclaw, credentials or the OpenClaw Gateway. GitHub Pages publishes only public/; all paths are relative.
 
 ## Privacy and scope
 
